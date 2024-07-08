@@ -9,8 +9,8 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 First, clone the repository and install dependencies:
 
 ```bash
-git clone <your-repository-url>
-cd <your-project-directory>
+git clone https://github.com/MuneshDevnani/friends-in-flats.git
+cd friends-in-flats
 npm install
 
 Next, run the development server:
