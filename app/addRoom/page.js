@@ -1,4 +1,6 @@
 "use client";
+import { Suspense } from 'react';
+
 import { useState, useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { supabase } from '../../supabaseClient'
@@ -80,6 +82,7 @@ export default function AddRoom() {
   }
 
   return (
+    <Suspense fallback={<div>Loading...</div>}>
     <div className="max-w-md mx-auto mt-10">
       <h1 className="text-2xl font-bold mb-5">Add Room</h1>
       {message && <div className="mb-4 text-green-500">{message}</div>}
@@ -132,5 +135,6 @@ export default function AddRoom() {
       </button>
       </Link>
     </div>
+    </Suspense>
   )
 }
