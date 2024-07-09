@@ -1,6 +1,4 @@
-// pages/index.js
 "use client";
-// pages/index.js
 import { useEffect, useState } from 'react'
 import { supabase } from '@/supabaseClient'
 import Link from 'next/link'

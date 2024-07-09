@@ -1,8 +1,7 @@
-// pages/add-apartment.js
 "use client";
 import { useState } from 'react'
 import { supabase } from '../../supabaseClient'
-// import { useRouter } from 'next/router'
+import Link from 'next/link';
 
 export default function AddApartment() {
   const [name, setName] = useState('')
@@ -10,7 +9,6 @@ export default function AddApartment() {
   const [price, setPrice] = useState('')
   const [description, setDescription] = useState('')
   const [message, setMessage] = useState(null)
-  // const router = useRouter()
 
   const addApartment = async () => {
     const { data, error } = await supabase
@@ -74,6 +72,11 @@ export default function AddApartment() {
       >
         Add Apartment
       </button>
+      <Link href="/">  
+      <button className="w-full bg-blue-500 text-white p-2 mt-4 rounded">
+        Home
+      </button>
+      </Link>
     </div>
   )
 }

@@ -1,4 +1,3 @@
-// pages/apartment/[id].js
 "use client";
 import { useParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
@@ -47,9 +46,21 @@ export default function ApartmentDetail() {
       <p>{apartment.location}</p>
       <p>${apartment.price}</p>
       <p>{apartment.description}</p>
-      <Link href={`/addRoom?apartment_id=${apartment.id}`}>
+      {/* <Link href={`/addRoom?apartment_id=${apartment.id}`}>
         <button className="bg-blue-500 text-white p-2 rounded mt-5 inline-block">Add Room</button>
       </Link>
+      <Link href={`/`}>
+        <button className="bg-blue-500 text-white p-2 rounded mt-5 inline-block">Home page</button>
+      </Link> */}
+
+<div className="mt-5 space-x-4">
+        <Link href={`/addRoom?apartment_id=${apartment.id}`}>
+          <button className="bg-blue-500 text-white p-2 rounded">Add Room</button>
+        </Link>
+        <Link href="/">
+          <button className="bg-blue-500 text-white p-2 rounded">Home Page</button>
+        </Link>
+      </div>
 
       <h2 className="text-2xl font-bold mt-10 mb-5">Rooms</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">

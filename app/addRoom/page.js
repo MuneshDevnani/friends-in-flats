@@ -1,9 +1,8 @@
-// app/add-room/page.js
 "use client";
-// app/add-room/page.js
 import { useState, useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { supabase } from '../../supabaseClient'
+import Link from 'next/link';
 
 export default function AddRoom() {
   const router = useRouter()
@@ -12,7 +11,7 @@ export default function AddRoom() {
   const [name, setName] = useState('')
   const [size, setSize] = useState('')
   const [equipment, setEquipment] = useState('')
-  const [imageFile, setImageFile] = useState(null) // State to hold the selected file
+  const [imageFile, setImageFile] = useState(null)
   const [message, setMessage] = useState(null)
   const [apartments, setApartments] = useState([])
   const [selectedApartment, setSelectedApartment] = useState(apartment_id || '')
@@ -33,27 +32,34 @@ export default function AddRoom() {
   }
 
   const uploadImage = async () => {
-    if (!imageFile) return null
-
-    const fileName = `${selectedApartment}-${Date.now()}-${imageFile.name}`
+    if (!imageFile) return null;
+  
+    const fileName = `${selectedApartment}-${Date.now()}-${imageFile.name}`;
     const { data, error } = await supabase.storage
       .from('room-images')
-      .upload(fileName, imageFile)
-
+      .upload(fileName, imageFile);
+  
     if (error) {
-      console.log('Error uploading image:', error)
-      return null
+      console.log('Error uploading image:', error);
+      return null;
     }
-
-    const { publicURL } = supabase.storage
+  
+    const { data: {publicUrl}, error: urlError } = supabase.storage
       .from('room-images')
-      .getPublicUrl(data.path)
-
-    return publicURL
+      .getPublicUrl(data.path);
+    if (urlError) {
+      console.log('Error getting public URL:', urlError);
+      return null;
+    }
+  
+    console.log("Public URL:", publicUrl);
+    return publicUrl;
   }
+  
 
   const addRoom = async () => {
     const uploadedImageUrl = await uploadImage()
+    console.log("uploadedImageUrl", uploadedImageUrl);
 
     const { data, error } = await supabase
       .from('rooms')
@@ -120,6 +126,11 @@ export default function AddRoom() {
       >
         Add Room
       </button>
+      <Link href="/">  
+      <button className="w-full bg-blue-500 text-white p-2 mt-4 rounded">
+        Home
+      </button>
+      </Link>
     </div>
   )
 }
