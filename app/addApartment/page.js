@@ -9,8 +9,22 @@ export default function AddApartment() {
   const [price, setPrice] = useState('')
   const [description, setDescription] = useState('')
   const [message, setMessage] = useState(null)
+  const [errors, setErrors] = useState({});
+
+  const validateForm = () => {
+    let tempErrors = {};
+    if (!name.trim()) tempErrors.name = "Name is required.";
+    if (!location.trim()) tempErrors.location = "Location is required.";
+    if (!price) tempErrors.price = "Price must be entered.";
+    if (!description.trim()) tempErrors.description = "Description is required.";
+    setErrors(tempErrors);
+    return Object.keys(tempErrors).length === 0;
+  };
 
   const addApartment = async () => {
+    if (!validateForm()) {
+      return;
+    }
     const { data, error } = await supabase
       .from('apartments')
       .insert([
@@ -46,6 +60,7 @@ export default function AddApartment() {
         onChange={(e) => setName(e.target.value)}
         className="w-full p-2 mb-4 border border-gray-300 rounded"
       />
+      {errors.name && <p className="text-red-500 mb-4 text-sm">{errors.name}</p>}
       <input
         type="text"
         placeholder="Location"
@@ -53,6 +68,7 @@ export default function AddApartment() {
         onChange={(e) => setLocation(e.target.value)}
         className="w-full p-2 mb-4 border border-gray-300 rounded"
       />
+       {errors.location && <p className="text-red-500 mb-4 text-sm">{errors.location}</p>}
       <input
         type="number"
         placeholder="Price"
@@ -60,12 +76,14 @@ export default function AddApartment() {
         onChange={(e) => setPrice(e.target.value)}
         className="w-full p-2 mb-4 border border-gray-300 rounded"
       />
+      {errors.price && <p className="text-red-500 mb-4 text-sm">{errors.price}</p>}
       <textarea
         placeholder="Description"
         value={description}
         onChange={(e) => setDescription(e.target.value)}
         className="w-full p-2 mb-4 border border-gray-300 rounded"
       />
+       {errors.description && <p className="text-red-500 mb-4 text-sm">{errors.description}</p>}
       <button
         onClick={addApartment}
         className="w-full bg-blue-500 text-white p-2 rounded"

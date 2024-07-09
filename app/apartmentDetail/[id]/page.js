@@ -30,7 +30,7 @@ export default function ApartmentDetail() {
 
         if (error) console.log('Error:', error)
         else setRooms(data)
-    console.log("romms", data);
+        console.log("romms", data);
       }
 
       fetchApartment()
@@ -44,16 +44,9 @@ export default function ApartmentDetail() {
     <div className="max-w-4xl mx-auto mt-10">
       <h1 className="text-3xl font-bold mb-5">{apartment.name}</h1>
       <p>{apartment.location}</p>
-      <p>${apartment.price}</p>
+      <p>€{apartment.price}</p>
       <p>{apartment.description}</p>
-      {/* <Link href={`/addRoom?apartment_id=${apartment.id}`}>
-        <button className="bg-blue-500 text-white p-2 rounded mt-5 inline-block">Add Room</button>
-      </Link>
-      <Link href={`/`}>
-        <button className="bg-blue-500 text-white p-2 rounded mt-5 inline-block">Home page</button>
-      </Link> */}
-
-<div className="mt-5 space-x-4">
+      <div className="mt-5 space-x-4">
         <Link href={`/addRoom?apartment_id=${apartment.id}`}>
           <button className="bg-blue-500 text-white p-2 rounded">Add Room</button>
         </Link>

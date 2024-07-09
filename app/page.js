@@ -42,7 +42,7 @@ export default function Home() {
           <div key={apartment.id} className="p-5 border border-gray-300 rounded-lg shadow-md">
             <h2 className="text-xl font-bold mb-2">{apartment.name}</h2>
             <p>{apartment.location}</p>
-            <p>${apartment.price}</p>
+            <p>€{apartment.price}</p>
             <p>{apartment.description}</p>
             <Link href={`/apartmentDetail/${apartment.id}`}>
               <button className="text-blue-500 hover:underline">View Details</button>
