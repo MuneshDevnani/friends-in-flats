@@ -4,6 +4,8 @@ This README reflects the current project setup, including the local development 
 
 This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app) and integrated with [Supabase](https://supabase.io/) for backend services including database and storage.
 
+## Demo https://friends-in-flats-68v4pggep-muneshdevnanis-projects.vercel.app/
+
 ## Getting Started
 
 First, clone the repository and install dependencies:
