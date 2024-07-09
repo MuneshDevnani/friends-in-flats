@@ -6,7 +6,7 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 
 ## Demo 
 
-https://friends-in-flats-68v4pggep-muneshdevnanis-projects.vercel.app/
+https://friends-in-flats.vercel.app
 
 ## Getting Started
 
