@@ -6,7 +6,8 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { supabase } from '../../supabaseClient'
 import Link from 'next/link';
 
-export default function AddRoom() {
+// export default function AddRoom() {
+  function RoomForm({ }) {
   const router = useRouter()
   const searchParams = useSearchParams()
   const apartment_id = searchParams.get('apartment_id')
@@ -98,7 +99,7 @@ export default function AddRoom() {
   }
 
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+   
       <div className="max-w-md mx-auto mt-10">
         <h1 className="text-2xl font-bold mb-5">Add Room</h1>
         {message && <div className="mb-4 text-blue-500">{message}</div>}
@@ -156,6 +157,15 @@ export default function AddRoom() {
           </button>
         </Link>
       </div>
+    
+  )
+}
+
+
+export default function AddRoom() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <RoomForm />
     </Suspense>
   )
 }
