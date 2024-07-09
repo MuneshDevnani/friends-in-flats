@@ -2,8 +2,10 @@
 import { useState } from 'react'
 import { supabase } from '../../supabaseClient'
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 export default function AddApartment() {
+  const router = useRouter()
   const [name, setName] = useState('')
   const [location, setLocation] = useState('')
   const [price, setPrice] = useState('')
@@ -42,9 +44,7 @@ export default function AddApartment() {
       setPrice('')
       setDescription('')
       setTimeout(() => {
-        // Navigate to the add-room page with the newly created apartment ID
-        window.history.pushState(null, '', `/`)
-        window.location.reload()
+        router.push(`/`)
       }, 2000)
     }
   }
