@@ -4,7 +4,9 @@ This README reflects the current project setup, including the local development 
 
 This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app) and integrated with [Supabase](https://supabase.io/) for backend services including database and storage.
 
-## Demo https://friends-in-flats-68v4pggep-muneshdevnanis-projects.vercel.app/
+## Demo 
+
+https://friends-in-flats-68v4pggep-muneshdevnanis-projects.vercel.app/
 
 ## Getting Started
 
@@ -25,6 +27,8 @@ pnpm dev
 # or
 bun dev
 
+```
+
 Open http://localhost:3000 with your browser to see the result.
 
 Project Setup
@@ -42,8 +46,8 @@ supabaseClient.js - Initializes the Supabase client.
 Configuration
 Ensure you set up your .env.local with the necessary Supabase credentials:
 
-NEXT_PUBLIC_SUPABASE_URL=<your-supabase-url>
-NEXT_PUBLIC_SUPABASE_ANON_KEY=<your-supabase-anon-key>
+NEXT_PUBLIC_SUPABASE_URL= "your-supabase-url"
+NEXT_PUBLIC_SUPABASE_ANON_KEY= "your-supabase-anon-key"
 
 Features
 Add and manage apartment listings.
