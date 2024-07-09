@@ -164,7 +164,7 @@ import Link from 'next/link';
 
 export default function AddRoom() {
   return (
-    <Suspense fallback={<div>Loading...</div>}>
+    <Suspense fallback={<div>Loading... </div>}>
       <RoomForm />
     </Suspense>
   )
