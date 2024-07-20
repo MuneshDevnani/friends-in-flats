@@ -34,10 +34,13 @@ Open http://localhost:3000 with your browser to see the result.
 Project Setup
 The project uses Next.js in the new app directory structure along with Supabase for:
 
-Managing real estate listings (apartments).
-Handling image uploads in rooms associated with apartments.
-Storing room and apartment data in Supabase Database.
-Uploading images to Supabase Storage.
+Managing real estate listings (apartments). 
+Handling image uploads in rooms associated with apartments. 
+Authenticated users can add, update, and delete apartments and rooms including handling image uploads for rooms. 
+New users must confirm their email upon signup. 
+Guest users can only view apartment listings and details. 
+Storing user, room, and apartment data in the Supabase Database. 
+Uploading images to Supabase Storage. 
 Key Directories and Files
 app/ - Contains all React components and pages using the new Next.js app directory structure.
 app/apartmentDetail/[id]/page.js - Dynamic page for viewing apartment details.
