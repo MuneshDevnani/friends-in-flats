@@ -42,9 +42,6 @@ Guest users can only view apartment listings and details.
 Storing user, room, and apartment data in the Supabase Database. 
 Uploading images to Supabase Storage. 
 Key Directories and Files
-app/ - Contains all React components and pages using the new Next.js app directory structure.
-app/apartmentDetail/[id]/page.js - Dynamic page for viewing apartment details.
-app/add-room/page.js - Page for adding new rooms to an apartment.
 supabaseClient.js - Initializes the Supabase client.
 Configuration
 Ensure you set up your .env.local with the necessary Supabase credentials:
@@ -54,8 +51,12 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY= "your-supabase-anon-key"
 
 Features
 Add and manage apartment listings.
+Signup with your email and confirm your email.
+Login to the app to access protected routes.
+Add apartments.
 Add rooms to specific apartments with detailed descriptions.
 Upload and manage images for each room using Supabase Storage.
+Apartments and Rooms also can be updated and deleted.
 
 LearnMore
 To learn more about Next.js and Supabase, take a look at the following resources:
