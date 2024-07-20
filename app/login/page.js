@@ -9,14 +9,19 @@ export default function Login() {
   const { signIn } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
 
   const handleLogin = async (e) => {
     e.preventDefault();
+    setMessage('');
+      setError('');
     const { error } = await signIn(email, password);
     if (error) {
+      setError(error.message);
       console.log('Error logging in:', error.message);
-    }
-    else {
+    } else {
+      setMessage('Login successful!');
       router.push('/');
     }
   };
@@ -24,9 +29,12 @@ export default function Login() {
   return (
     <div className="max-w-md mx-auto mt-10 p-5 bg-white shadow-lg rounded-lg">
       <h1 className="text-2xl font-bold mb-5">Login</h1>
+      {message && <p className="mb-4 text-green-500">{message}</p>}
+      {error && <p className="mb-4 text-red-500">{error}</p>}
       <form onSubmit={handleLogin}>
         <input
           type="email"
+          required
           placeholder="Email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -34,6 +42,7 @@ export default function Login() {
         />
         <input
           type="password"
+          required
           placeholder="Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}

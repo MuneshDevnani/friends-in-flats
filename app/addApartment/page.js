@@ -45,7 +45,7 @@ export default function AddApartment() {
       setPrice('')
       setDescription('')
       setTimeout(() => {
-        router.push(`/`)
+        router.push(`/addRoom`)
       }, 2000)
     }
   }
