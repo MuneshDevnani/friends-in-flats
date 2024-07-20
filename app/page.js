@@ -1,11 +1,13 @@
 "use client";
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useContext } from 'react'
 import { supabase } from '@/supabaseClient'
 import Link from 'next/link'
+import { useAuth } from './context/authContext'
 
 export default function Home() {
   const [apartments, setApartments] = useState([])
   const [search, setSearch] = useState('')
+  const { user } = useAuth();
 
   useEffect(() => {
     const fetchApartments = async () => {
@@ -24,12 +26,6 @@ export default function Home() {
 
   return (
     <div className="max-w-4xl mx-auto mt-10">
-      <div className="flex justify-between items-center mb-5">
-        <h1 className="text-3xl font-bold">Apartments</h1>
-        <Link href="/addApartment">
-          <button className="bg-blue-500 text-white p-2 rounded">Add Apartment</button>
-        </Link>
-      </div>
       <input
         type="text"
         placeholder="Search by location or price"
@@ -45,10 +41,11 @@ export default function Home() {
             <p>€{apartment.price}</p>
             <p>{apartment.description}</p>
             <Link href={`/apartmentDetail/${apartment.id}`}>
-              <button className="text-blue-500 hover:underline">View Details</button>
+              <button className="text-green-500 hover:underline">View Details</button>
             </Link>
           </div>
         ))}
+        {filteredApartments.length === 0 && <p>No apartments found. Try a different search.</p>}
       </div>
     </div>
   )

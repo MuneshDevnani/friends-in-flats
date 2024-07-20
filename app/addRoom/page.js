@@ -1,36 +1,43 @@
 "use client";
-import { Suspense, useState, useEffect } from 'react'
-import { useRouter, useSearchParams } from 'next/navigation'
-import { supabase } from '../../supabaseClient'
+import { Suspense } from 'react';
+import { useState, useEffect } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { supabase } from '../../supabaseClient';
 import Link from 'next/link';
+import { useAuth } from '../context/authContext';
 
-  function RoomForm({ }) {
-  const router = useRouter()
-  const searchParams = useSearchParams()
-  const apartment_id = searchParams.get('apartment_id')
-  const [name, setName] = useState('')
-  const [size, setSize] = useState('')
-  const [equipment, setEquipment] = useState('')
-  const [imageFile, setImageFile] = useState(null)
+export default function AddRoom() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const { user } = useAuth();
+  const apartment_id = searchParams.get('apartment_id');
+  const [name, setName] = useState('');
+  const [size, setSize] = useState('');
+  const [equipment, setEquipment] = useState('');
+  const [imageFile, setImageFile] = useState(null);
   const [message, setMessage] = useState('');
   const [validationErrors, setValidationErrors] = useState({});
-  const [apartments, setApartments] = useState([])
-  const [selectedApartment, setSelectedApartment] = useState(apartment_id || '')
+  const [apartments, setApartments] = useState([]);
+  const [selectedApartment, setSelectedApartment] = useState(apartment_id || '');
 
   useEffect(() => {
-    const fetchApartments = async () => {
-      const { data, error } = await supabase.from('apartments').select('*')
-      if (error) console.log('Error:', error)
-      else setApartments(data)
+    if (!user) {
+      router.push('/login');
+      return;
     }
+    const fetchApartments = async () => {
+      const { data, error } = await supabase.from('apartments').select('*');
+      if (error) console.log('Error:', error);
+      else setApartments(data);
+    };
 
-    fetchApartments()
-  }, [])
+    fetchApartments();
+  }, [user, router]);
 
   const handleFileChange = (event) => {
-    const file = event.target.files[0]
-    setImageFile(file)
-  }
+    const file = event.target.files[0];
+    setImageFile(file);
+  };
 
   const validateInputs = () => {
     let errors = {};
@@ -43,60 +50,52 @@ import Link from 'next/link';
     return Object.keys(errors).length === 0;
   };
 
-
   const uploadImage = async () => {
     if (!imageFile) return null;
-  
+
     const fileName = `${selectedApartment}-${Date.now()}-${imageFile.name}`;
-    const { data, error } = await supabase.storage
-      .from('room-images')
-      .upload(fileName, imageFile);
-  
+    const { data, error } = await supabase.storage.from('room-images').upload(fileName, imageFile);
+
     if (error) {
       console.log('Error uploading image:', error);
       return null;
     }
-  
-    const { data: {publicUrl}, error: urlError } = supabase.storage
-      .from('room-images')
-      .getPublicUrl(data.path);
+
+    const { data: { publicUrl }, error: urlError } = supabase.storage.from('room-images').getPublicUrl(data.path);
     if (urlError) {
       console.log('Error getting public URL:', urlError);
       return null;
     }
-  
+
     console.log("Public URL:", publicUrl);
     return publicUrl;
-  }
-  
+  };
 
   const addRoom = async () => {
     if (!validateInputs()) {
       return;
     }
-    const uploadedImageUrl = await uploadImage()
+    const uploadedImageUrl = await uploadImage();
     console.log("uploadedImageUrl", uploadedImageUrl);
 
-    const { data, error } = await supabase
-      .from('rooms')
-      .insert([
-        { apartment_id: selectedApartment, name, size, equipment, image_url: uploadedImageUrl }
-      ])
+    const { data, error } = await supabase.from('rooms').insert([
+      { apartment_id: selectedApartment, name, size, equipment, image_url: uploadedImageUrl, user_id: user.id }
+    ]);
 
     if (error) {
-      console.log('Error:', error)
-      setMessage('Error adding room.')
+      console.log('Error:', error);
+      setMessage('Error adding room.');
     } else {
-      console.log('Room added:', data)
-      setMessage('Room added successfully!')
+      console.log('Room added:', data);
+      setMessage('Room added successfully!');
       setTimeout(() => {
-        router.push(`/apartmentDetail/${selectedApartment}`)
-      }, 2000)
+        router.push(`/apartmentDetail/${selectedApartment}`);
+      }, 2000);
     }
-  }
+  };
 
   return (
-   
+    <Suspense fallback={<div>Loading...</div>}>
       <div className="max-w-md mx-auto mt-10">
         <h1 className="text-2xl font-bold mb-5">Add Room</h1>
         {message && <div className="mb-4 text-blue-500">{message}</div>}
@@ -128,7 +127,7 @@ import Link from 'next/link';
           onChange={(e) => setSize(e.target.value)}
           className="w-full p-2 mb-4 border border-gray-300 rounded"
         />
-        {validationErrors.size && <p className="text-red-500  mb-4 text-sm">{validationErrors.size}</p>}
+        {validationErrors.size && <p className="text-red-500 mb-4 text-sm">{validationErrors.size}</p>}
         <textarea
           placeholder="Equipment"
           value={equipment}
@@ -154,15 +153,6 @@ import Link from 'next/link';
           </button>
         </Link>
       </div>
-    
-  )
-}
-
-
-export default function AddRoom() {
-  return (
-    <Suspense fallback={<div>Loading...</div>}>
-      <RoomForm />
     </Suspense>
-  )
+  );
 }

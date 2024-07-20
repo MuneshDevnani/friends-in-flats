@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { supabase } from '../../supabaseClient'
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import ProtectedRoute from '../components/protectedRoute';
 
 export default function AddApartment() {
   const router = useRouter()
@@ -50,6 +51,7 @@ export default function AddApartment() {
   }
 
   return (
+    <ProtectedRoute>
     <div className="max-w-md mx-auto mt-10">
       <h1 className="text-2xl font-bold mb-5">Add Apartment</h1>
       {message && <div className="mb-4 text-green-500">{message}</div>}
@@ -96,6 +98,7 @@ export default function AddApartment() {
       </button>
       </Link>
     </div>
+    </ProtectedRoute>
   )
 }
 

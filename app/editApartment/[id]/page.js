@@ -2,6 +2,7 @@
 import { useParams, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { supabase } from '../../../supabaseClient';
+import ProtectedRoute from '../../components/protectedRoute';
 
 export default function EditApartment() {
   const { id } = useParams();
@@ -47,6 +48,7 @@ export default function EditApartment() {
   };
 
   return (
+    <ProtectedRoute>
     <div className="max-w-md mx-auto mt-10 p-5 bg-white shadow-lg rounded-lg">
       <h1 className="text-2xl font-bold mb-5">Edit Apartment</h1>
       <input
@@ -83,5 +85,6 @@ export default function EditApartment() {
         Update Apartment
       </button>
     </div>
+    </ProtectedRoute>
   );
 }
